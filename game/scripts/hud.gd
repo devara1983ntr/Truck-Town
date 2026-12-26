@@ -11,6 +11,9 @@ const TouchControls := preload("res://scripts/touch_controls.gd")
 
 var car: VehicleBody3D
 var runner: Node3D
+## Set by the application controller while a menu covers the pause dialog, so the
+## pause key does not resume driving behind Settings or Help.
+var menu_open := false
 var town: Node3D
 var touch: Control
 var overlay: Control
@@ -102,8 +105,10 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"pause") or event.is_action_pressed(&"toggle_controls"):
 		if not get_tree().paused:
 			show_pause()
-		elif not _result_shown:
+		elif not _result_shown and not menu_open:
 			resume()
+		# While a menu is open the key is swallowed, so it cannot unpause the game
+		# underneath; the menu's own Back button is the way out.
 		get_viewport().set_input_as_handled()
 
 

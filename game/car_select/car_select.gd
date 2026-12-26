@@ -113,6 +113,8 @@ func _refresh() -> void:
 	for child in _page.get_children():
 		_page.remove_child(child)
 		child.queue_free()
+	if hud:
+		hud.menu_open = screen != ""
 	_backdrop.visible = screen != ""
 	_backdrop.color = Color("0d141c") if town == null else Color(0.05, 0.08, 0.11, 0.96)
 	_page.mouse_filter = Control.MOUSE_FILTER_STOP if screen != "" else Control.MOUSE_FILTER_IGNORE
