@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Truck Town"
+config/name="Town Haul"
 config/description="Offline 3D town driving game. Developer: Jaya Prakash Sahu."
 config/version="1.0.0"
 config/quit_on_go_back=false

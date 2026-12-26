@@ -315,7 +315,7 @@ func _screen_help(column: VBoxContainer) -> void:
 
 func _screen_credits(column: VBoxContainer) -> void:
 	_header(column, "Credits")
-	var text := """Truck Town 1.0.0
+	var text := """Town Haul 1.0.0
 Developer: Jaya Prakash Sahu
 
 Based on the "Truck Town" demo from the Godot demo projects (MIT licence).
@@ -338,7 +338,7 @@ Built with Godot Engine:
 
 
 func _screen_quit(column: VBoxContainer) -> void:
-	_confirm(column, "Exit Truck Town?", "Exit", func() -> void:
+	_confirm(column, "Exit Town Haul?", "Exit", func() -> void:
 		Game.save_game()
 		get_tree().quit())
 

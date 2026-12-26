@@ -15,7 +15,7 @@ Verified with `apksigner` and `aapt2` on a locally exported APK:
 
 | Field | Value |
 |---|---|
-| package | `com.jayaprakashsahu.trucktown` |
+| package | `com.jayaprakashsahu.townhaul` |
 | versionCode / versionName | 1 / 1.0.0 |
 | minSdk | 24 |
 | targetSdk | 36 |
@@ -40,7 +40,7 @@ were a release build.
 ```
 export ANDROID_HOME=/path/to/android-sdk
 export JAVA_HOME=/path/to/jdk
-godot --headless --path game --export-debug "Android" out/truck-town-debug.apk
+godot --headless --path game --export-debug "Android" out/town-haul-debug.apk
 ```
 
 ## Release AAB (prepared, not signed)
@@ -65,7 +65,7 @@ Steps for you, once you have the key:
 
 ### Privacy statement
 
-> Truck Town does not collect, transmit or share any personal data. The app has no
+> Town Haul does not collect, transmit or share any personal data. The app has no
 > internet permission, so it cannot send anything off the device. Progress, best
 > times and settings are stored only in the app's private storage on your phone and
 > are removed when you uninstall it. The only permission the app requests is
@@ -80,7 +80,7 @@ this document.
 
 ### Full description
 
-> Truck Town is a small, offline driving game. Pick one of three vehicles - a nimble
+> Town Haul is a small, offline driving game. Pick one of three vehicles - a nimble
 > mini van, a long trailer truck, or a tow truck that always drags a car behind it -
 > and work through six jobs around one compact town.
 >
@@ -96,7 +96,7 @@ this document.
 
 ### Name conflict
 
-"Trucktown" is a registered children's book brand, so publishing under that name is
+"Truck Town"/"Trucktown" is a registered children's book brand, so publishing under that name is
 not safe. Alternatives, for you to choose:
 
 - **Town Haul**, **Haul Town**, **Six Jobs**, **Bay & Gate**, **Freight Pocket**,

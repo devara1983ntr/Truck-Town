@@ -41,7 +41,7 @@ Requires the Godot export templates for 4.8, a JDK, and an Android SDK with
 ```
 export ANDROID_HOME=/path/to/android-sdk
 export JAVA_HOME=/path/to/jdk
-godot --headless --path game --export-debug "Android" out/truck-town-debug.apk
+godot --headless --path game --export-debug "Android" out/town-haul-debug.apk
 ```
 
 The `Android` preset in `export_presets.cfg` keeps `use_gradle_build=false`, so the
@@ -50,6 +50,6 @@ export uses the prebuilt template APK and needs no Gradle.
 ## Verify the APK
 
 ```
-apksigner verify --verbose --print-certs out/truck-town-debug.apk
-aapt2 dump badging out/truck-town-debug.apk
+apksigner verify --verbose --print-certs out/town-haul-debug.apk
+aapt2 dump badging out/town-haul-debug.apk
 ```

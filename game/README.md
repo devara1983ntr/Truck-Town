@@ -1,4 +1,4 @@
-# Truck Town
+# Town Haul
 
 An offline, Android-first driving game. Drive three vehicles around one small town,
 complete six jobs, and chase a best time on each.

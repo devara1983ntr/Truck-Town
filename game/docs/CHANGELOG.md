@@ -35,7 +35,7 @@
 ### Verified
 
 - Full suite: **181 checks, 0 failures**, from a clean clone.
-- Debug APK exports and verifies: package `com.jayaprakashsahu.trucktown`, minSdk 24,
+- Debug APK exports and verifies: package `com.jayaprakashsahu.townhaul`, minSdk 24,
   targetSdk 36, `arm64-v8a` and `armeabi-v7a`, VIBRATE only, no INTERNET permission.
 
 ### Not done

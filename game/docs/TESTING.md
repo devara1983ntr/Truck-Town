@@ -39,7 +39,7 @@ pass/fail and the device model.
 
 | # | Check | How | Expected |
 |---|-------|-----|----------|
-| 1 | Install | `adb install -r truck-town-debug.apk` | Installs; icon and label "Truck Town" |
+| 1 | Install | `adb install -r town-haul-debug.apk` | Installs; icon and label "Town Haul" |
 | 2 | Cold start | Launch from the drawer | Menu within a few seconds, no black screen |
 | 3 | Steer | Hold left arrow, then right | Wheels turn the direction of the arrow |
 | 4 | Throttle | Hold GAS | Van accelerates forward |

@@ -1,6 +1,6 @@
-# Truck Town — Consolidated Project Repository
+# Town Haul — Consolidated Project Repository
 
-A single, audited, de-duplicated home for the **Truck Town** 3D vehicle-driving game
+A single, audited, de-duplicated home for the **Town Haul** 3D vehicle-driving game
 (Godot 4.8 · Android-first · developer: Jaya Prakash Sahu).
 
 This repository was assembled from `github.com/devara1983ntr/Truck-Town` by
