@@ -520,9 +520,19 @@ func defect_reset_trailer() -> void:
 	await frames(60)
 	var authored := cab.global_transform.affine_inverse() * trailer.global_transform
 	# Jackknife 85 degrees, then let more than one recovery tick pass.
-	var jack := Transform3D(Basis(Vector3.UP, deg_to_rad(85.0)), Vector3(0.0, 0.0, -2.69))
+	# Pivot about the hitch, otherwise the trailer swings inside the cab and jams it.
+	var hitch := Vector3(0.0, 0.0, -2.69)
+	var jack_basis := Basis(Vector3.UP, deg_to_rad(50.0))
+	var jack := Transform3D(jack_basis, jack_basis * hitch)
+	# Build speed first, then jackknife once and coast through a recovery tick, so
+	# the tick really fires above the 1 m/s guard instead of being skipped.
+	Input.action_press(&"accelerate")
+	await frames(200)
+	release()
+	var speed_at_jack := cab.linear_velocity.length()
 	_pin(trailer, cab.global_transform * jack)
-	await frames(150)
+	await frames(130)
+	check(speed_at_jack > 1.0, "the cab was driving when the trailer jackknifed", "%.1f m/s" % speed_at_jack)
 	cab.recover()
 	await frames(2)
 	var rel := cab.global_transform.affine_inverse() * trailer.global_transform
@@ -530,9 +540,13 @@ func defect_reset_trailer() -> void:
 	check(err < 15.0, "RESET restores the trailer to its authored pose", "%.1f deg off" % err)
 	# Tipped on its side.
 	await frames(60)
-	var tipped := Transform3D(Basis(Vector3.FORWARD, deg_to_rad(80.0)), Vector3(0.0, 0.0, -2.69))
+	var tip_basis := Basis(Vector3.FORWARD, deg_to_rad(80.0))
+	var tipped := Transform3D(tip_basis, tip_basis * hitch)
+	Input.action_press(&"accelerate")
+	await frames(200)
+	release()
 	_pin(trailer, cab.global_transform * tipped)
-	await frames(150)
+	await frames(130)
 	cab.recover()
 	await frames(2)
 	var up := (cab.global_transform.affine_inverse() * trailer.global_transform).basis.y.y

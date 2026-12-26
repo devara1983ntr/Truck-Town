@@ -25,8 +25,11 @@ var _light_tweens: Dictionary = {}
 var _safe_transform := Transform3D()
 var _safe_timer := 0.0
 var _impact_cooldown := 0.0
-## Trailer bodies and their authored pose relative to the cab.
+## Trailer bodies and the last pose they held while the rig was driving normally.
+## Seeded with the authored pose in _ready() and refreshed only while the rig is
+## still tracking straight, so RESET never restores a jackknife or a roll-over.
 var _followers: Dictionary = {}
+const POSE_TOLERANCE_DEG := 20.0
 
 @onready var desired_engine_pitch: float = $EngineSound.pitch_scale
 
@@ -141,9 +144,27 @@ func _update_recovery(delta: float, speed: float) -> void:
 			grounded += 1
 	if grounded >= 3 and global_transform.basis.y.y > 0.9 and speed > 1.0:
 		_safe_transform = global_transform
-	for sibling in get_parent().get_children():
-		if sibling != self and sibling is RigidBody3D:
-			_followers[sibling] = global_transform.affine_inverse() * sibling.global_transform
+		if _rig_is_tracking():
+			for sibling: RigidBody3D in _followers:
+				if is_instance_valid(sibling):
+					_followers[sibling] = global_transform.affine_inverse() * sibling.global_transform
+
+
+## True while every follower still holds roughly the pose it had when tracking
+## normally. A jackknifed, rolled or airborne trailer fails and its good pose is
+## kept instead of being overwritten with the wreck.
+func _rig_is_tracking() -> bool:
+	for sibling: RigidBody3D in _followers:
+		if not is_instance_valid(sibling):
+			return false
+		if sibling.global_transform.basis.y.y < 0.7:
+			return false
+		var now := global_transform.affine_inverse() * sibling.global_transform
+		var good: Transform3D = _followers[sibling]
+		var yaw := rad_to_deg(absf(angle_difference(now.basis.get_euler().y, good.basis.get_euler().y)))
+		if yaw > POSE_TOLERANCE_DEG:
+			return false
+	return true
 
 
 ## Puts the vehicle upright at the last position where it was driving safely.
