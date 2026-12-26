@@ -1,0 +1,2 @@
+# Performance
+Targets and budgets live in [ANDROID-PERFORMANCE](../android/ANDROID-PERFORMANCE.md). General rules: measure before changing; 60 fps desktop is not evidence for Android; hot paths avoid per-frame allocation and string work (speedometer formats and overrides a theme colour every frame: update only on change); `find` groups once, not per tick; no object pooling until a profile shows need.

@@ -1,0 +1,21 @@
+# --- Godot import cache -------------------------------------------------------
+# Regenerated automatically on first open (~5 s). Never commit it.
+.godot/
+
+# --- OS / editor noise --------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+.idea/
+.vscode/
+
+# --- NEVER ignore these -------------------------------------------------------
+# *.res are SOURCE ASSETS in this project, not build output. The three vehicle
+# scenes reference vehicles/meshes/*.res directly. Excluding them once produced
+# archives that could not render a single vehicle. See:
+#   docs/03-DEFECT-REGISTER.md  (D-001)
+#
+# Explicitly NOT ignored on purpose:
+#   *.res  *.tscn  *.tres  *.import  *.glb  *.gltf  *.uid

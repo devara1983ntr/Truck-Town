@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cgq7v1pxgrqtq"]
+
+[ext_resource type="Script" uid="uid://b6oqxg642iyvi" path="res://car_select/car_select.gd" id="1_jrgrs"]
+
+[node name="CarSelect" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("1_jrgrs")

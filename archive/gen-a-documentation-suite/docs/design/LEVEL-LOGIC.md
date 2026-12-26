@@ -1,0 +1,2 @@
+# Level Logic
+Level numbering is L1, L2; job numbering M01–M18. Loading order: show loading screen → threaded load → instance level → instance vehicle at the job spawn → connect HUD → wait 2 physics frames → countdown. Leaving a level frees the whole level root; no gameplay node outlives it. A locked level or job cannot be launched even through a stale button: the mission service re-checks prerequisites.

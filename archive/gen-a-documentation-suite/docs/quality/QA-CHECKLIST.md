@@ -1,0 +1,32 @@
+# QA Checklist
+- [ ] TC-STA-1: import and `--check-only` of all scripts
+- [ ] TC-RES-1: resource reference scan
+- [ ] TC-INP-1: each action maps to documented keys and buttons
+- [ ] TC-VEH-1: each vehicle spawns and rests 5 s
+- [ ] TC-VEH-2: accelerate, brake, reverse
+- [ ] TC-VEH-3: steer both ways at 3 m/s
+- [ ] TC-VEH-4: boost 0→empty→refill
+- [ ] TC-VEH-5: reset upright, overturned, out of bounds, each rig
+- [ ] TC-CAM-1: cycle 3 cameras, 4 headings
+- [ ] TC-AUD-1: ambience, horn, mute, sliders
+- [ ] TC-ENV-1: start in each mood
+- [ ] TC-LIT-1: headlights pressed twice within 100 ms
+- [ ] TC-UI-1: Back from every screen
+- [ ] TC-UI-2: 16:9, 20:9, 4:3 with cutout
+- [ ] TC-CTL-1: hold gas + steer + boost
+- [ ] TC-CTL-2: interrupt while holding
+- [ ] TC-CTL-3: each gesture G01–G24
+- [ ] TC-CTL-6: connect, disconnect controller
+- [ ] TC-MIS-1: complete each job
+- [ ] TC-MIS-2: fail by condition and time
+- [ ] TC-MIS-3: replay with worse result
+- [ ] TC-MIS-4: validator with broken data
+- [ ] TC-SAV-1: save, restart, load
+- [ ] TC-SAV-2: truncated, wrong types, newer schema
+- [ ] TC-SAV-3: forced write error and kill during write
+- [ ] TC-ERR-1: missing scene path
+- [ ] TC-PERF-1: 90 s route per device and preset
+- [ ] TC-PERF-2: 20 min play
+- [ ] TC-PERF-3: 20 load/quit cycles
+- [ ] TC-REN-1: Mobile and Compatibility renderers
+- [ ] TC-REL-1: install signed release, upgrade, uninstall

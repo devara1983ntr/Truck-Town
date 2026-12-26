@@ -1,0 +1,2 @@
+# Lighting and Weather
+Mood values in `set_mood()` are the baseline: Sunrise (energy 4.0), Day (1.45), Sunset (4.0, lights on), Night (0.7, lights on). Compatibility renderer adds a second directional light at 0.2 energy (existing). Lamps are 10 shadowed OmniLight3D and headlights 2 shadowed SpotLight3D: the main mobile risk, see [ANDROID-GRAPHICS](../android/ANDROID-GRAPHICS.md). Weather: clear only in V1.0.0.

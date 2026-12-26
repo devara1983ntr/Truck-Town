@@ -1,0 +1,12 @@
+# Release checklist
+- [x] Project imports with no errors
+- [x] Automated suite passes
+- [x] Debug APK builds and its signature verifies
+- [x] Attribution for CC-BY assets shown in game
+- [ ] Real-device test matrix filled, no P0/P1 open
+- [ ] Performance measured and accepted
+- [ ] Trailer logo and app icon reviewed
+- [ ] Upload keystore created and backed up by the owner (never committed)
+- [ ] Release AAB built with that key
+- [ ] Privacy policy URL, data-safety form, content rating, store listing
+- [ ] Current Play policy rechecked on submission day
