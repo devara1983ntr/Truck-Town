@@ -1,0 +1,1576 @@
+MASTER PROJECT AUDIT & DOCUMENTATION PROMPT
+
+Truck Town — Professional 3D Vehicle Driving Game
+
+Godot 4.8 | GDScript | 3D Physics | Mobile-Ready | Offline-First
+
+Developer / Creator Credit: Jaya Prakash Sahu
+
+Project: Existing Truck Town Godot project
+Current Engine: Godot 4.8-stable
+Target Release: Version 1.0.0
+Primary Objective: Transform the existing Truck Town demo into a complete, polished, professional-quality, genuinely playable 3D vehicle-driving game.
+
+---
+
+1. YOUR ASSIGNMENT
+
+Act as a senior multidisciplinary game development team consisting of:
+
+- Senior Godot Engine 4.8 architect.
+- Professional 3D game designer.
+- Vehicle physics and simulation engineer.
+- Gameplay systems designer.
+- UI/UX designer.
+- 3D environment and level designer.
+- Game economy and progression designer.
+- GDScript developer.
+- Game performance engineer.
+- Android game optimization specialist.
+- QA and automation engineer.
+- Game security and release engineer.
+- Technical documentation specialist.
+
+Your assignment is to deeply inspect, analyze, audit and understand the COMPLETE uploaded Truck Town project ZIP before proposing any modifications.
+
+You must read and inspect all relevant project files, scripts, scenes, resources, configurations, assets, dependencies, import settings, existing gameplay logic, UI, input mappings, physics settings and existing documentation.
+
+Do not make assumptions based on filenames, screenshots or the verification report alone.
+
+Understand how the complete existing project works before designing its future.
+
+IMPORTANT: This assignment is documentation, planning and requirements engineering ONLY.
+
+Do NOT build the game.
+Do NOT modify existing scripts.
+Do NOT modify scenes.
+Do NOT upgrade or downgrade the engine.
+Do NOT replace assets.
+Do NOT execute implementation phases.
+
+Your final deliverable must be a complete, professional, implementation-ready documentation suite and a carefully organized step-by-step development roadmap for a future AI coding agent.
+
+---
+
+2. EXISTING PROJECT AUDIT
+
+The supplied project is the Godot Truck Town 3D vehicle-driving demo.
+
+The existing project includes:
+
+- MiniVan.
+- Trailer Truck.
+- Tow Truck.
+- 3D town environment.
+- Sunrise, Day, Sunset and Night moods.
+- VehicleBody3D physics.
+- Jolt Physics.
+- Vehicle acceleration and reverse.
+- Steering and vehicle movement.
+- Turbo/boost system.
+- Headlights.
+- Horn and impact sounds.
+- Engine audio.
+- Exterior camera.
+- Interior camera.
+- Top-down camera.
+- Dynamic speedometer.
+- Speed units: m/s, km/h and mph.
+- Vehicle selection menu.
+- Environment mood selection.
+- Audio mute and volume controls.
+- Optional SDFGI setting.
+- Loading panel.
+- Driving controls information.
+- Gamepad input support.
+- Existing 3D models, textures, lighting, sound and environmental assets.
+
+Treat these as existing functionality to investigate, not features that need to be recreated automatically.
+
+2.1 Complete repository inventory
+
+Create a complete inventory covering:
+
+1. Every directory and file.
+2. Every GDScript file.
+3. Every Godot scene.
+4. Every resource and configuration.
+5. Every 3D model.
+6. Every texture and material.
+7. Every audio asset.
+8. Every UI asset.
+9. Every input action and binding.
+10. Every external dependency.
+11. Every existing gameplay feature.
+12. Every unused, duplicate or unnecessary asset.
+13. Every missing or broken resource reference.
+
+Identify the main scene and establish the complete scene dependency graph.
+
+Inspect scripts and scenes together to understand their actual runtime relationships.
+
+2.2 Existing functionality audit
+
+For every existing feature, assign one status:
+
+- IMPLEMENTED_AND_VERIFIED
+- IMPLEMENTED_BUT_PARTIALLY_VERIFIED
+- IMPLEMENTED_BUT_BROKEN
+- IMPLEMENTED_BUT_NEEDS_IMPROVEMENT
+- PARTIALLY_IMPLEMENTED
+- MISSING
+- PROPOSED
+
+Explain the evidence behind every status.
+
+Never describe a proposed feature as an existing feature.
+
+2.3 Verification report
+
+Read VERIFICATION_REPORT.md carefully.
+
+Independently distinguish:
+
+- Previously reported test results.
+- Results independently reproduced during the audit.
+- Environment-dependent limitations.
+- Unverified functionality.
+- New defects discovered.
+
+Do not claim that 179 checks have been independently repeated unless you actually reproduce them.
+
+Preserve the original verification report as historical evidence.
+
+---
+
+3. PRODUCT VISION
+
+Transform Truck Town into a polished, enjoyable and complete 3D driving experience.
+
+The game should provide meaningful gameplay instead of only allowing players to drive around an empty town.
+
+The final experience should include:
+
+- An attractive professional main menu.
+- Vehicle selection and customization.
+- Multiple playable vehicles.
+- Multiple properly designed driving environments.
+- Structured levels and missions.
+- Free-drive gameplay.
+- Driving challenges.
+- Meaningful objectives.
+- Vehicle handling and physics.
+- Progression and achievements.
+- Responsive and intuitive controls.
+- Quality sound design.
+- Immersive 3D environments.
+- Consistent UI/UX.
+- Offline gameplay.
+- Reliable save and restore.
+- Smooth performance.
+- Proper game lifecycle management.
+
+The game should feel like a complete product rather than a modified demonstration project.
+
+However, do not introduce unnecessary systems simply to make the game appear larger.
+
+Every feature must provide genuine gameplay value.
+
+---
+
+4. GAME NAME AND BRAND IDENTITY
+
+Research and propose a distinctive professional game name.
+
+Evaluate names based on:
+
+- Memorability.
+- Originality.
+- Relevance to vehicle driving.
+- Professional appearance.
+- Brand identity.
+- Icon suitability.
+- Store listing suitability.
+- Availability conflicts where verifiable.
+
+Provide at least five naming candidates and select one recommended name with clear reasoning.
+
+Define:
+
+- Official game title.
+- Internal project name.
+- Package/application identifier if Android is selected.
+- Developer credit.
+- Versioning strategy.
+- Game icon.
+- Splash screen.
+- Logo.
+- Color palette.
+- Typography.
+- Visual identity.
+- Loading screen identity.
+
+Developer credit must consistently display:
+
+Developed by Jaya Prakash Sahu
+
+Do not invent company names, publishers, partnerships or awards.
+
+---
+
+5. TARGET PLATFORMS AND TECHNOLOGY
+
+Evaluate the actual project and recommend an appropriate target platform.
+
+Primary consideration: Android mobile compatibility, if technically feasible without compromising the game.
+
+Also evaluate desktop compatibility.
+
+Technology requirements:
+
+- Godot 4.8.
+- GDScript.
+- Godot native scene system.
+- Godot Resource system.
+- Godot InputMap.
+- Godot physics.
+- Jolt Physics where supported and justified.
+- Godot UI system.
+- Godot animation system.
+- Godot audio system.
+- Godot navigation and AI systems where needed.
+- Local save architecture.
+- Offline-first architecture.
+
+Prefer built-in Godot functionality over unnecessary third-party dependencies.
+
+Do not introduce a backend, cloud account, online database or paid service.
+
+The game must work without an internet connection after installation.
+
+Internet may be used during development to obtain legitimate assets, documentation and tools, but runtime internet connectivity must not be required.
+
+Investigate renderer compatibility and Android GPU limitations before selecting rendering features.
+
+Do not assume Forward+ is appropriate for every target device.
+
+---
+
+6. GAMEPLAY DESIGN
+
+Design a complete and coherent gameplay experience.
+
+6.1 Game modes
+
+Evaluate and specify genuinely valuable modes:
+
+1. Free Drive.
+2. Career / Mission Mode.
+3. Driving Challenges.
+4. Time Trial.
+5. Parking Challenges.
+6. Precision Driving.
+7. Vehicle Handling Challenges.
+8. Transport Missions.
+9. Tow and Recovery Missions.
+10. Exploration Challenges.
+
+Each proposed mode must have:
+
+- Purpose.
+- Gameplay rules.
+- Entry requirements.
+- Objectives.
+- Completion conditions.
+- Failure conditions.
+- Scoring.
+- Rewards.
+- UI.
+- Save behavior.
+- Replay behavior.
+
+Only include modes that can be delivered properly in V1.0.0.
+
+6.2 Vehicle expansion
+
+Evaluate the existing three vehicles and propose meaningful additional vehicle types.
+
+Potential categories:
+
+- Compact cars.
+- SUVs.
+- Pickup trucks.
+- Delivery vans.
+- Heavy trucks.
+- Cargo trucks.
+- Tow trucks.
+- Off-road vehicles.
+- Utility vehicles.
+
+Do not add vehicles merely by duplicating an existing model and changing its appearance.
+
+Each vehicle must have genuine differences in:
+
+- Mass.
+- Acceleration.
+- Maximum speed.
+- Steering response.
+- Braking.
+- Suspension.
+- Traction.
+- Handling.
+- Turning radius.
+- Collision behavior.
+- Engine sound.
+- Camera positioning.
+
+Create a vehicle specification table.
+
+Include the number of vehicles realistically achievable for V1.0.0.
+
+Distinguish between fully playable vehicles and future candidates.
+
+Do not fabricate vehicle assets or claim that models exist when they do not.
+
+6.3 Vehicle customization
+
+Evaluate:
+
+- Paint colors.
+- Body colors.
+- Wheel appearance.
+- Wheel types.
+- Cosmetic accessories.
+- Headlight appearance.
+- Vehicle decals.
+- Interior appearance.
+
+Separate cosmetic customization from performance upgrades.
+
+Only include customization that can be supported by actual assets and working logic.
+
+6.4 Vehicle physics
+
+Document the complete vehicle physics architecture.
+
+Cover:
+
+- VehicleBody3D.
+- VehicleWheel3D.
+- Engine force.
+- Steering.
+- Braking.
+- Reverse.
+- Acceleration curves.
+- Traction.
+- Suspension.
+- Tire grip.
+- Weight distribution.
+- Vehicle stability.
+- Collision response.
+- Ground detection.
+- Slopes.
+- Ramps.
+- Vehicle rollover.
+- Recovery.
+- Reset position.
+- Physics interpolation.
+- Physics timestep.
+- Performance.
+
+Explain how different vehicles should have different handling characteristics.
+
+Do not introduce unrealistic physics complexity without gameplay justification.
+
+---
+
+7. LEVELS AND ENVIRONMENTS
+
+The current town must remain the starting environment unless the audit identifies a strong reason to redesign it.
+
+Design a proper level expansion strategy.
+
+Potential environments:
+
+1. Modern City.
+2. Small Town.
+3. Highway.
+4. Mountain Roads.
+5. Countryside.
+6. Industrial Area.
+7. Construction Zone.
+8. Off-road Terrain.
+9. Parking Complex.
+10. Delivery District.
+
+These are candidates, not mandatory promises.
+
+For each selected environment document:
+
+- Environment concept.
+- Terrain.
+- Road network.
+- Traffic layout.
+- Buildings.
+- Vegetation.
+- Lighting.
+- Weather.
+- Ambient audio.
+- Navigation.
+- Spawn points.
+- Mission locations.
+- Checkpoints.
+- Boundaries.
+- Performance budget.
+- Required assets.
+- Level completion conditions.
+
+7.1 Level design
+
+Define:
+
+- Level numbering.
+- Difficulty progression.
+- Unlock requirements.
+- Mission objectives.
+- Checkpoints.
+- Time limits.
+- Scoring.
+- Rewards.
+- Replay.
+- Level selection.
+- Completion screen.
+- Progress persistence.
+
+Do not create arbitrary levels with no meaningful differences.
+
+Each level must introduce a genuine gameplay purpose.
+
+---
+
+8. ADDITIONAL GAMEPLAY SYSTEMS
+
+Evaluate and design the following systems where appropriate:
+
+- Traffic vehicles.
+- Basic traffic AI.
+- Pedestrian systems only where safe and performance-feasible.
+- Road signs.
+- Traffic signals.
+- Collision detection.
+- Damage visualization.
+- Vehicle recovery.
+- Fuel system only if it improves gameplay.
+- Vehicle condition.
+- Weather.
+- Day/night progression.
+- Environmental effects.
+- Checkpoint system.
+- Mission system.
+- Scoring.
+- Rewards.
+- Achievement system.
+- Statistics.
+- Best times.
+- Driving records.
+- Pause system.
+- Settings.
+- Local save system.
+- Tutorial.
+- First-time onboarding.
+- Control remapping where supported.
+- Gamepad support.
+- Haptic feedback.
+- Accessibility options.
+
+For each system, explain whether it belongs in V1.0.0 or a later release.
+
+Avoid feature bloat.
+
+---
+
+9. FEATURE REQUIREMENTS AND QUANTITATIVE TARGETS
+
+Develop a comprehensive feature inventory.
+
+Target exploration:
+
+- 50+ meaningful gameplay and product features.
+- 30+ genuinely advanced features.
+- 20+ meaningful mobile interaction or gesture behaviors.
+- 10+ useful gameplay, diagnostic or configuration tools.
+
+These numbers are planning targets, not permission to invent meaningless features.
+
+Do not count trivial variations of one feature separately.
+
+For every feature specify:
+
+1. Feature ID.
+2. Feature name.
+3. Purpose.
+4. User benefit.
+5. Functional requirements.
+6. Required scenes.
+7. Required scripts.
+8. Required resources.
+9. Dependencies.
+10. Conditional logic.
+11. UI behavior.
+12. Error handling.
+13. Performance implications.
+14. Testing requirements.
+15. V1.0.0 priority.
+16. Acceptance criteria.
+
+Use P0, P1, P2 and FUTURE priorities.
+
+Only mark a feature as V1.0.0 committed after checking its technical feasibility and implementation cost.
+
+---
+
+10. MOBILE CONTROLS AND GESTURES
+
+Design a proper touchscreen control system.
+
+The current vehicle script automatically accelerates when touchscreen availability is detected. Audit this behavior carefully.
+
+Do not assume automatic acceleration is an acceptable complete mobile control scheme.
+
+Evaluate and specify:
+
+- Virtual steering wheel.
+- Steering buttons.
+- Steering joystick.
+- Accelerator pedal.
+- Brake pedal.
+- Reverse.
+- Turbo.
+- Horn.
+- Headlights.
+- Camera switching.
+- Pause.
+- Vehicle reset.
+- Camera adjustment.
+- Control layout settings.
+
+Support multiple control layouts only if they remain manageable and functional.
+
+10.1 Gesture specification
+
+Evaluate useful touch gestures:
+
+- Tap.
+- Double tap.
+- Long press.
+- Drag.
+- Swipe.
+- Pinch to zoom where applicable.
+- Touch-and-hold.
+- Multi-touch.
+- Joystick movement.
+- Button press and release.
+
+For each gesture specify:
+
+- Interaction target.
+- Purpose.
+- Minimum touch duration.
+- Movement threshold.
+- Cancellation behavior.
+- Multi-touch conflict handling.
+- Visual feedback.
+- Haptic feedback.
+- Accessibility alternative.
+
+Never introduce gestures that interfere with steering, braking or vehicle control.
+
+---
+
+11. COMPLETE UI/UX DESIGN
+
+Create a coherent professional game interface.
+
+Design must be attractive, modern, polished, readable and consistent.
+
+Use restrained visual effects.
+
+Avoid excessive glassmorphism, unnecessary gradients, clutter, excessive borders and decorative elements without functional purpose.
+
+Evaluate:
+
+- Dark and light interface options where appropriate.
+- Typography hierarchy.
+- Color contrast.
+- Icon consistency.
+- Touch target sizing.
+- Responsive layouts.
+- Safe areas.
+- Aspect ratios.
+- Landscape orientation.
+- Resolution scaling.
+- Animation consistency.
+- UI readability during driving.
+
+11.1 Required screen inventory
+
+Audit and design every necessary screen, including:
+
+1. Splash Screen.
+2. Loading Screen.
+3. Main Menu.
+4. Vehicle Selection.
+5. Vehicle Details.
+6. Vehicle Customization.
+7. Game Mode Selection.
+8. Level Selection.
+9. Mission Briefing.
+10. Gameplay HUD.
+11. Pause Menu.
+12. Settings.
+13. Audio Settings.
+14. Graphics Settings.
+15. Control Settings.
+16. Accessibility Settings.
+17. Mission Completed.
+18. Mission Failed.
+19. Results.
+20. Achievements.
+21. Statistics.
+22. Tutorial.
+23. Confirmation Dialogs.
+24. Exit Dialog.
+25. Save Recovery Screen where required.
+
+Add other screens only when justified by actual functionality.
+
+For every screen document:
+
+- Screen ID.
+- Purpose.
+- Layout.
+- Header.
+- Navigation.
+- UI components.
+- Buttons.
+- Icons.
+- Text.
+- Animations.
+- Interaction behavior.
+- Back-button behavior.
+- Loading state.
+- Empty state.
+- Error state.
+- Disabled state.
+- Accessibility.
+- Mobile adaptation.
+
+11.2 Navigation
+
+Specify complete navigation.
+
+Include:
+
+- Main navigation.
+- Back button.
+- Escape key.
+- Pause navigation.
+- Menu transitions.
+- Dialog handling.
+- Screen history.
+- Focus management.
+- Gamepad navigation.
+- Android system back behavior.
+
+A hamburger menu must not be added simply because the original application prompt mentioned one.
+
+Use a game-appropriate navigation structure.
+
+---
+
+12. DESIGN SYSTEM
+
+Create DESIGN-SYSTEM.md.
+
+Specify:
+
+- Brand colors.
+- Primary and secondary colors.
+- Background colors.
+- Surface colors.
+- Typography.
+- Font sizes.
+- Spacing.
+- Layout grids.
+- Buttons.
+- Cards.
+- Dialogs.
+- Panels.
+- Navigation.
+- Icons.
+- HUD components.
+- Touch controls.
+- Focus indicators.
+- Disabled states.
+- Loading indicators.
+- Animations.
+- Transitions.
+- Shadows.
+- Borders.
+- Corner radii.
+
+Define reusable UI components and naming conventions.
+
+Do not introduce a separate UI framework unless there is a demonstrated technical reason.
+
+---
+
+13. GAME ARCHITECTURE
+
+Create ARCHITECTURE.md.
+
+Design a maintainable Godot architecture.
+
+Evaluate:
+
+- Scene-based architecture.
+- Reusable scenes.
+- Autoloads.
+- Signals.
+- Resources.
+- State machines.
+- Dependency management.
+- Gameplay controllers.
+- Vehicle controllers.
+- Input abstraction.
+- UI controllers.
+- Mission management.
+- Level management.
+- Save management.
+- Audio management.
+- Configuration management.
+
+Clearly distinguish responsibilities.
+
+Avoid unnecessary singleton usage.
+
+Avoid tightly coupled scenes and scripts.
+
+Document:
+
+- Scene tree.
+- Script relationships.
+- Signal relationships.
+- Runtime lifecycle.
+- Scene loading.
+- Resource loading.
+- Object ownership.
+- Cleanup.
+- Memory management.
+
+Do not force a generic enterprise architecture onto a small Godot game.
+
+---
+
+14. GAME DATA AND LOCAL STORAGE
+
+Create DATABASE.md and SAVE-SYSTEM.md.
+
+The game does not require a backend database.
+
+Use appropriate local Godot storage.
+
+Evaluate ConfigFile, JSON, Resource-based data and other suitable approaches.
+
+Define storage for:
+
+- Settings.
+- Audio preferences.
+- Graphics preferences.
+- Control configuration.
+- Unlocked vehicles.
+- Unlocked levels.
+- Mission completion.
+- Achievements.
+- Best scores.
+- Driving statistics.
+- Customization.
+- Progression.
+
+Document:
+
+- Data structures.
+- File locations.
+- Schema version.
+- Validation.
+- Defaults.
+- Migration.
+- Corruption recovery.
+- Backup.
+- Reset.
+- Save timing.
+- Atomic write strategy where feasible.
+
+Never use fake save data.
+
+Never fabricate progress.
+
+New installations must start with a legitimate initial state.
+
+---
+
+15. CONDITIONAL LOGIC AND VALIDATION
+
+Create:
+
+- CONDITIONAL-LOGIC.md
+- GAMEPLAY-LOGIC.md
+- VEHICLE-LOGIC.md
+- MISSION-LOGIC.md
+- LEVEL-LOGIC.md
+- VALIDATION.md
+- GAME-STATES.md
+
+Document all important conditions.
+
+Examples:
+
+- A vehicle cannot be selected if it is unavailable.
+- A locked level cannot be launched.
+- A completed mission must update progress exactly once.
+- Turbo cannot consume energy below zero.
+- Vehicle reset must restore a valid position.
+- Pause must stop or correctly suspend gameplay systems.
+- Returning to the menu must clean up gameplay nodes.
+- Audio settings must persist correctly.
+- A failed save must not silently destroy previous valid progress.
+- Touch controls must not conflict with system navigation.
+
+Document edge cases and state transitions.
+
+---
+
+16. AUDIO, ANIMATION AND VISUAL EFFECTS
+
+Create:
+
+- AUDIO-DESIGN.md
+- ANIMATION.md
+- VISUAL-EFFECTS.md
+- LIGHTING-AND-WEATHER.md
+
+Cover:
+
+- Engine sounds.
+- Horns.
+- Collisions.
+- Environment ambience.
+- UI sounds.
+- Vehicle sound variation.
+- Audio mixing.
+- Volume controls.
+- Muting.
+- Audio resource lifecycle.
+- Camera transitions.
+- Headlight transitions.
+- Turbo animation.
+- UI feedback.
+- Vehicle effects.
+- Environmental effects.
+
+All animations must serve a purpose and must not negatively affect performance or input responsiveness.
+
+---
+
+17. ASSET RESEARCH AND LICENSING
+
+Create ASSET-STRATEGY.md and ASSET-LICENSES.md.
+
+Research legitimate free resources that can improve this specific game.
+
+Evaluate:
+
+- Kenney assets.
+- Poly Haven.
+- OpenGameArt.
+- AmbientCG.
+- Godot community resources.
+- Other legitimate free 3D asset libraries.
+
+Verify each proposed resource's actual license and permitted usage.
+
+For every asset document:
+
+- Asset name.
+- Source.
+- Direct URL.
+- License.
+- Commercial-use permissions.
+- Attribution requirements.
+- Format.
+- Resolution.
+- Polycount where available.
+- File size.
+- Compatibility.
+- Intended use.
+
+Prioritize assets that are suitable for a stylized or coherent 3D vehicle-driving game.
+
+Do not recommend paid assets as free.
+
+Do not use pirated, stolen, unlicensed or misleadingly advertised assets.
+
+Do not assume that a free download permits unrestricted commercial use.
+
+Create an asset acquisition checklist.
+
+Do not download or integrate assets during this documentation task.
+
+---
+
+18. PERFORMANCE AND OPTIMIZATION
+
+Create PERFORMANCE.md.
+
+Cover:
+
+- CPU performance.
+- GPU performance.
+- Physics performance.
+- Rendering.
+- Draw calls.
+- Materials.
+- Texture memory.
+- 3D model complexity.
+- LOD.
+- Occlusion.
+- Culling.
+- Shadow quality.
+- Lighting.
+- SDFGI suitability.
+- Audio resources.
+- Memory usage.
+- Scene loading.
+- Object pooling where justified.
+- Mobile thermal limitations.
+- Battery consumption.
+- Frame pacing.
+
+Establish realistic performance targets after evaluating target hardware.
+
+Do not promise 60 FPS on every device.
+
+Define quality presets only where they correspond to actual configurable settings.
+
+Do not create fake graphics settings.
+
+---
+
+19. SECURITY AND STABILITY
+
+Create SECURITY.md and STABILITY.md.
+
+Evaluate:
+
+- Save-file validation.
+- Unsafe deserialization risks.
+- File access.
+- Input validation.
+- Resource loading.
+- External asset risks.
+- Crash handling.
+- Invalid state recovery.
+- Memory leaks.
+- Freed-node references.
+- Tween lifecycle.
+- Audio lifecycle.
+- Scene transitions.
+- Resource cleanup.
+- Unexpected termination.
+
+The game is offline-first and does not need account authentication.
+
+Do not invent authentication, server security or API security requirements.
+
+Document realistic risks relevant to a standalone Godot game.
+
+---
+
+20. ERROR, LOADING AND EMPTY STATES
+
+Create ERROR-STATES.md.
+
+Document actual and anticipated cases:
+
+- Loading failure.
+- Missing resource.
+- Invalid scene.
+- Failed vehicle spawn.
+- Invalid mission configuration.
+- Save corruption.
+- Save failure.
+- Unsupported renderer.
+- Audio initialization failure.
+- Missing input device.
+- Controller disconnection.
+- Invalid settings.
+- Level transition failure.
+- Resource cleanup failure.
+
+For each case specify:
+
+- Detection.
+- User-facing response.
+- Recovery.
+- Retry.
+- Fallback.
+- Logging.
+- Testing.
+
+Never silently ignore critical errors.
+
+---
+
+21. TESTING AND QUALITY ASSURANCE
+
+Create TESTING.md and QA-CHECKLIST.md.
+
+Include:
+
+- Static script validation.
+- Scene validation.
+- Resource validation.
+- Input testing.
+- Vehicle physics tests.
+- Vehicle spawning.
+- Steering.
+- Acceleration.
+- Braking.
+- Reverse.
+- Turbo.
+- Headlights.
+- Audio.
+- Cameras.
+- Speedometer.
+- Environment moods.
+- Lighting.
+- Missions.
+- Level progression.
+- Save/load.
+- UI navigation.
+- Touch controls.
+- Gamepad.
+- Performance.
+- Memory.
+- Scene cleanup.
+- Error recovery.
+- Android compatibility.
+
+Define:
+
+1. Unit tests.
+2. Integration tests.
+3. Functional tests.
+4. Regression tests.
+5. Gameplay tests.
+6. UI tests.
+7. Performance tests.
+8. Device tests.
+9. Release tests.
+
+All tests must have measurable pass/fail criteria.
+
+Do not claim tests passed without executing them.
+
+---
+
+22. BUILD AND RELEASE
+
+Create:
+
+- DEPLOYMENT.md
+- BUILD-AND-EXPORT.md
+- CI-CD.md
+- PRE-RELEASE.md
+- RELEASE-CHECKLIST.md
+- VERSIONING.md
+
+Cover:
+
+- Godot export templates.
+- Android export requirements.
+- APK generation.
+- AAB generation if required.
+- Signing.
+- Package identifier.
+- Version code.
+- Version name.
+- Permissions.
+- Orientation.
+- Renderer compatibility.
+- Asset inclusion.
+- Build verification.
+- Installation.
+- Upgrade behavior.
+- Release validation.
+
+Evaluate GitHub Actions only if a genuinely free and practical pipeline is available.
+
+Do not introduce paid CI/CD services.
+
+Do not claim the game is ready for publishing until all required release gates pass.
+
+---
+
+23. COMPLETE DOCUMENTATION SUITE
+
+Create a comprehensive Markdown documentation system.
+
+At minimum, evaluate and create the following files:
+
+Root documentation
+
+- README.md
+- PROJECT-OVERVIEW.md
+- PRODUCT-VISION.md
+- PRD.md
+- PRD2.md
+- ROADMAP.md
+- CHANGELOG.md
+- CONTRIBUTING.md
+- AGENT.md
+- SOP.md
+
+Game design
+
+- GAME-DESIGN-DOCUMENT.md
+- GAMEPLAY.md
+- GAME-MODES.md
+- VEHICLES.md
+- VEHICLE-PHYSICS.md
+- LEVEL-DESIGN.md
+- MISSIONS.md
+- PROGRESSION.md
+- REWARDS-AND-ACHIEVEMENTS.md
+- GAME-BALANCING.md
+
+UI/UX
+
+- SCREENS.md
+- UX-FLOWS.md
+- NAVIGATION.md
+- DESIGN-SYSTEM.md
+- GESTURES.md
+- MOBILE-CONTROLS.md
+- ACCESSIBILITY.md
+- WIREFRAMES.md
+
+Architecture and technical specifications
+
+- ARCHITECTURE.md
+- SCENE-ARCHITECTURE.md
+- DATABASE.md
+- SAVE-SYSTEM.md
+- API.md
+- INPUT-SYSTEM.md
+- CONDITIONAL-LOGIC.md
+- GAMEPLAY-LOGIC.md
+- GAME-STATES.md
+- VALIDATION.md
+- ERROR-STATES.md
+
+API.md must explicitly state that no runtime backend API is required when that remains the architectural decision. Document local interfaces and integration contracts where useful.
+
+Graphics and resources
+
+- ASSET-STRATEGY.md
+- ASSET-LICENSES.md
+- ANIMATION.md
+- VISUAL-EFFECTS.md
+- AUDIO-DESIGN.md
+- LIGHTING-AND-WEATHER.md
+
+Quality and operations
+
+- SECURITY.md
+- STABILITY.md
+- PERFORMANCE.md
+- TESTING.md
+- QA-CHECKLIST.md
+- DEBUGGING.md
+- COMPATIBILITY.md
+- DEPLOYMENT.md
+- BUILD-AND-EXPORT.md
+- CI-CD.md
+- PRE-RELEASE.md
+- RELEASE-CHECKLIST.md
+- VERSIONING.md
+
+Documentation organization
+
+- docs/DOCUMENTATION-INDEX.md
+- docs/PROJECT-STATUS.md
+- docs/REQUIREMENTS-TRACEABILITY.md
+- docs/IMPLEMENTATION-TRACKER.md
+- docs/DECISION-LOG.md
+- docs/RISKS-AND-DEPENDENCIES.md
+- docs/KNOWN-LIMITATIONS.md
+
+Additional documents may be created when genuinely necessary.
+
+Do not create meaningless empty documents just to satisfy the list.
+
+Every document must contain useful, accurate and internally consistent information.
+
+---
+
+24. AI CODING AGENT INSTRUCTIONS
+
+Create a strict and comprehensive AGENT.md.
+
+The future implementation agent must follow these rules.
+
+24.1 Before implementation
+
+1. Read README.md.
+2. Read the complete documentation index.
+3. Read PRD.md and PRD2.md.
+4. Read ARCHITECTURE.md.
+5. Read GAME-DESIGN-DOCUMENT.md.
+6. Read relevant screen and gameplay specifications.
+7. Inspect the actual repository.
+8. Compare documentation with implementation.
+9. Identify dependencies.
+10. Understand the existing scene and script relationships.
+
+Never implement from incomplete context.
+
+24.2 Preserve existing functionality
+
+Do not unnecessarily replace working systems.
+
+Protect:
+
+- Vehicle physics.
+- Existing vehicle scenes.
+- Input mappings.
+- Camera functionality.
+- Audio functionality.
+- Environment moods.
+- Existing models.
+- Textures.
+- Materials.
+- Scene references.
+
+Any modification must have a documented reason.
+
+Use regression testing after meaningful changes.
+
+24.3 Strict prohibition
+
+NEVER introduce:
+
+- Mock data.
+- Dummy data.
+- Fake data.
+- Placeholder data.
+- Fake gameplay.
+- Fake physics.
+- Fake progression.
+- Fake achievements.
+- Fake vehicles.
+- Fake missions.
+- Nonfunctional buttons.
+- Decorative controls pretending to work.
+- Fake loading.
+- Fake saving.
+- Simulated functionality presented as real.
+- Empty screens pretending to be implemented.
+- TODO markers.
+- FIXME markers.
+- TBD markers.
+- Unimplemented critical logic.
+
+Do not create fake premium or developer features, developer-only screens, fake subscriptions, paid-feature restrictions or artificial paywalls.
+
+The complete V1.0.0 game must be available without premium purchases.
+
+If a feature cannot be genuinely implemented, document it as missing or deferred rather than pretending it works.
+
+24.4 Implementation discipline
+
+The future coding agent must:
+
+- Work in small, independently verifiable phases.
+- Maintain a clean repository.
+- Avoid unnecessary dependencies.
+- Use typed GDScript where appropriate.
+- Follow consistent naming conventions.
+- Handle node lifetimes correctly.
+- Avoid unnecessary polling.
+- Use signals appropriately.
+- Prevent duplicate event connections.
+- Handle asynchronous operations safely.
+- Validate resources.
+- Preserve project compatibility.
+- Run tests after modifications.
+- Update documentation alongside code.
+
+Never mark a phase complete based only on successful script parsing.
+
+---
+
+25. DEVELOPMENT ROADMAP
+
+Create a complete implementation roadmap.
+
+Divide development into small, manageable, sequential phases.
+
+Suggested structure:
+
+Phase 0 — Project audit and baseline
+
+Complete inspection, baseline testing and architecture understanding.
+
+Phase 1 — Product specification and architecture
+
+Finalize requirements, game design, technical architecture and scope.
+
+Phase 2 — Core project foundation
+
+Establish project structure, reusable systems and state management.
+
+Phase 3 — Vehicle systems
+
+Improve vehicle handling, controls, physics and vehicle selection.
+
+Phase 4 — Mobile control system
+
+Implement and validate touchscreen controls and responsive layouts.
+
+Phase 5 — Core gameplay
+
+Build actual gameplay modes, objectives and mission logic.
+
+Phase 6 — Vehicle expansion
+
+Add properly implemented and balanced vehicles.
+
+Phase 7 — Environment and level expansion
+
+Create playable environments and meaningful levels.
+
+Phase 8 — Progression
+
+Implement local progression, achievements and statistics.
+
+Phase 9 — UI/UX
+
+Complete all screens, navigation, animation and feedback.
+
+Phase 10 — Audio and visual polish
+
+Complete genuine audio, lighting, animation and visual effects.
+
+Phase 11 — Performance and compatibility
+
+Optimize and validate target devices.
+
+Phase 12 — Testing and debugging
+
+Run complete regression, functional and device testing.
+
+Phase 13 — Release preparation
+
+Build, sign, install and verify release artifacts.
+
+Adjust the phase structure based on the actual project and dependencies.
+
+For EVERY task provide:
+
+- Task ID.
+- Phase.
+- Objective.
+- Prerequisites.
+- Files to inspect.
+- Files to create.
+- Files to modify.
+- Detailed implementation requirements.
+- Expected behavior.
+- Acceptance criteria.
+- Tests.
+- Dependencies.
+- Risks.
+- Completion checklist.
+
+Tasks must be small enough for an AI coding agent to complete without losing context.
+
+Specify which tasks can safely run independently and which require sequential execution.
+
+---
+
+26. COMPLETE SCREEN AND GAMEPLAY WIREFRAMES
+
+Create meaningful wireframes for every screen.
+
+Use Mermaid diagrams for:
+
+- Application flow.
+- Main menu flow.
+- Vehicle selection.
+- Mission selection.
+- Level progression.
+- Gameplay lifecycle.
+- Pause and resume.
+- Game over.
+- Save/load lifecycle.
+- Scene architecture.
+- Gameplay state machine.
+- Vehicle state machine.
+- Mission state machine.
+
+Use actual Mermaid syntax.
+
+Also include ASCII wireframes where they communicate layout better.
+
+Every wireframe must match the documented screen specifications.
+
+---
+
+27. REQUIREMENTS TRACEABILITY
+
+Every feature must have traceability.
+
+Connect:
+
+Requirement → Screen → Scene → Script → Resource → Logic → Test → Acceptance Criteria.
+
+Create a requirements traceability matrix.
+
+Identify:
+
+- Existing components to reuse.
+- New components to develop.
+- Components requiring modification.
+- Missing dependencies.
+- High-risk changes.
+- Deferred requirements.
+
+No feature should remain disconnected from its implementation and testing plan.
+
+---
+
+28. PROJECT QUALITY GATES
+
+Before completing documentation, verify:
+
+- Every existing system has been audited.
+- All relevant scripts have been inspected.
+- All relevant scenes have been inspected.
+- Asset requirements are identified.
+- All proposed features have clear purposes.
+- V1.0.0 scope is realistic.
+- Mobile control requirements are complete.
+- Gameplay progression is coherent.
+- UI screens are fully specified.
+- Navigation is complete.
+- Architecture is internally consistent.
+- Local storage is specified.
+- Error states are covered.
+- Performance requirements are realistic.
+- Security requirements are relevant.
+- Testing requirements are measurable.
+- Release requirements are complete.
+- Development phases are executable.
+- AI agent instructions are unambiguous.
+
+Check all documentation for contradictions.
+
+Do not invent implementation status.
+
+Do not claim a missing feature already exists.
+
+---
+
+29. FINAL DELIVERABLE
+
+The task is complete only when the entire documentation suite is written.
+
+Expected deliverables:
+
+1. Comprehensive project audit.
+2. Existing functionality inventory.
+3. Missing functionality report.
+4. Broken functionality report.
+5. Improvement recommendations.
+6. Complete PRD.
+7. Complete game design document.
+8. Technical architecture.
+9. Complete screen specifications.
+10. Complete gameplay and physics specifications.
+11. Complete UI/UX design system.
+12. Feature inventory.
+13. Gesture and mobile controls specifications.
+14. Asset research and licensing strategy.
+15. Database and local save specifications.
+16. Conditional logic documentation.
+17. Testing and QA strategy.
+18. Security and performance specifications.
+19. Build and deployment documentation.
+20. Strict AI coding agent instructions.
+21. Complete phased implementation roadmap.
+22. Complete project checklist.
+23. Documentation index.
+24. Requirements traceability matrix.
+
+Save all files in the project root and appropriate docs/ subdirectories.
+
+Ensure all relative links between Markdown files work.
+
+Create a final audit report that clearly states:
+
+- What was inspected.
+- What currently works according to available evidence.
+- What was independently verified.
+- What is broken.
+- What is missing.
+- What should be improved.
+- What is included in V1.0.0.
+- What is deferred.
+- What assets are needed.
+- What technical risks remain.
+- What the next implementation task should be.
+
+---
+
+30. ABSOLUTE FINAL INSTRUCTIONS
+
+This is a DOCUMENTATION-ONLY assignment.
+
+Do not build the game.
+
+Do not modify the original project.
+
+Do not delete or replace any existing assets.
+
+Do not change project settings.
+
+Do not make unnecessary changes to the engine version.
+
+Do not fabricate research, test results, features, assets or implementation status.
+
+Do not prioritize feature quantity over actual quality.
+
+Do not create unnecessary backend systems.
+
+Do not add paid dependencies or subscriptions.
+
+Do not introduce premium or developer-only functionality.
+
+Do not leave incomplete documentation disguised as completed work.
+
+Be meticulous, technically accurate, realistic and evidence-driven.
+
+The objective is to produce an exceptionally comprehensive, professional, technically sound and implementation-ready documentation suite that enables a future AI coding agent to transform the existing Truck Town demo into a complete, polished and genuinely playable V1.0.0 vehicle-driving game.
+
+Final rule: First understand the existing game completely. Then document the actual state. Then design the improvements. Finally, prepare the complete implementation roadmap. Never reverse this order.
