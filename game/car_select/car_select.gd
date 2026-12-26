@@ -60,13 +60,23 @@ func _ready() -> void:
 func open(name: String, remember := true) -> void:
 	if remember and screen != "" and screen != name:
 		_stack.append(screen)
+	_leave_screen(screen, name)
 	screen = name
 	_refresh()
 
 
 func close() -> void:
-	screen = _stack.pop_back() if not _stack.is_empty() else ("" if town else "main")
+	var next: String = _stack.pop_back() if not _stack.is_empty() else ("" if town else "main")
+	_leave_screen(screen, next)
+	screen = next
 	_refresh()
+
+
+## Settings are persisted when the screen is left, not on every slider tick, so
+## dragging a slider does not hammer the filesystem and the value still survives.
+func _leave_screen(from: String, to: String) -> void:
+	if from == "settings" and to != "settings":
+		Game.save_game()
 
 
 ## The single handler for Android Back and Esc. Gamepad B is a brake, not Back.
