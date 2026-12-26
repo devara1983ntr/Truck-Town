@@ -56,7 +56,7 @@ func _ready() -> void:
 	app = Menu.instantiate()
 	add_child(app)
 	await frames(5)
-	for test in ["save", "input_map", "navigation", "moods", "vehicles", "touch", "lifecycle", "jobs"]:
+	for test in ["save", "input_map", "navigation", "moods", "vehicles", "touch", "lifecycle", "jobs", "defects"]:
 		if only.is_empty() or test in only:
 			print("--- ", test)
 			await call("test_" + test)
@@ -451,3 +451,215 @@ func test_jobs() -> void:
 			var ok: bool = app.runner.done and app.hud._result_shown and Game.best_time(job.id, v) > 0
 			var c := car()
 			check(ok, "job %s with %s" % [job.id, NAMES[v]], "%.1f s of %d, step %d/%d, at (%.1f, %.1f)" % [app.runner.elapsed, job.limit, app.runner.step, job.points.size(), c.global_position.x, c.global_position.z])
+
+
+# ---------------------------------------------------------------- regressions
+## One test per reported defect. Each fails on the code as found.
+
+
+func _rig(body: VehicleBody3D) -> Array:
+	var out: Array = [body]
+	for sibling in body.get_parent().get_children():
+		if sibling != body and sibling is VehicleBody3D:
+			out.append(sibling)
+	return out
+
+
+func _flat(v: Vector3) -> Vector2:
+	return Vector2(v.x, v.z)
+
+
+func _pin(node: RigidBody3D, xform: Transform3D) -> void:
+	node.global_transform = xform
+	node.linear_velocity = Vector3.ZERO
+	node.angular_velocity = Vector3.ZERO
+
+
+func test_defects() -> void:
+	await defect_help_text()
+	await defect_reset_trailer()
+	await defect_pause_under_menus()
+	await defect_lamp_shadows()
+	await defect_settings_on_leave()
+	await defect_parking_whole_rig()
+	await defect_newer_save()
+	await defect_back_comment()
+
+
+## 2 and 9: the help text and the README must name the key that is really bound.
+func defect_help_text() -> void:
+	var boost_keys := []
+	for e in InputMap.action_get_events(&"boost"):
+		if e is InputEventKey:
+			boost_keys.append(e.keycode)
+	check(KEY_SHIFT in boost_keys, "boost is bound to Shift", str(boost_keys))
+	var reverse_keys := []
+	for e in InputMap.action_get_events(&"reverse"):
+		if e is InputEventKey:
+			reverse_keys.append(e.keycode if e.keycode != 0 else e.physical_keycode)
+	check(KEY_SPACE in reverse_keys, "reverse is bound to Space", str(reverse_keys))
+	var help_src := FileAccess.get_file_as_string("res://car_select/car_select.gd")
+	check(not help_src.contains("Space turbo"), "HELP no longer calls Space turbo")
+	check(help_src.contains("Shift turbo"), "HELP names Shift as turbo")
+	var readme := FileAccess.get_file_as_string("res://README.md")
+	check(not readme.contains("Space turbo"), "README no longer calls Space turbo")
+	check(readme.contains("Shift turbo"), "README names Shift as turbo")
+
+
+## 1: RESET must restore the trailer in its authored pose, not the jackknife.
+func defect_reset_trailer() -> void:
+	await start(1)
+	var cab: VehicleBody3D = car()
+	var followers: Array = []
+	for b in cab._followers:
+		followers.append(b)
+	check(followers.size() == 1, "TrailerTruck has one follower body", str(followers.size()))
+	if followers.is_empty():
+		return
+	var trailer: RigidBody3D = followers[0]
+	await frames(60)
+	var authored := cab.global_transform.affine_inverse() * trailer.global_transform
+	# Jackknife 85 degrees, then let more than one recovery tick pass.
+	var jack := Transform3D(Basis(Vector3.UP, deg_to_rad(85.0)), Vector3(0.0, 0.0, -2.69))
+	_pin(trailer, cab.global_transform * jack)
+	await frames(150)
+	cab.recover()
+	await frames(2)
+	var rel := cab.global_transform.affine_inverse() * trailer.global_transform
+	var err := rad_to_deg(absf(angle_difference(rel.basis.get_euler().y, authored.basis.get_euler().y)))
+	check(err < 15.0, "RESET restores the trailer to its authored pose", "%.1f deg off" % err)
+	# Tipped on its side.
+	await frames(60)
+	var tipped := Transform3D(Basis(Vector3.FORWARD, deg_to_rad(80.0)), Vector3(0.0, 0.0, -2.69))
+	_pin(trailer, cab.global_transform * tipped)
+	await frames(150)
+	cab.recover()
+	await frames(2)
+	var up := (cab.global_transform.affine_inverse() * trailer.global_transform).basis.y.y
+	check(up > 0.9, "RESET puts a tipped trailer back on its wheels", "up.y=%.2f" % up)
+
+
+## 3: P / Start inside Settings or Help must not resume the game behind the menu.
+func defect_pause_under_menus() -> void:
+	await start(0, "loop")
+	var press := InputEventAction.new()
+	press.action = &"pause"
+	press.pressed = true
+	for menu in ["settings", "help"]:
+		app.hud.show_pause()
+		await frames(2)
+		app.open(menu)
+		await frames(2)
+		app.hud._input(press)
+		await frames(2)
+		check(get_tree().paused and app.screen == menu,
+			"pause key in %s leaves the game paused behind the menu" % menu,
+			"paused=%s screen=%s" % [get_tree().paused, app.screen])
+		app.back()
+		await frames(2)
+		check(get_tree().paused and app.screen == "", "Back returns from %s to the pause menu" % menu)
+	app.hud.resume()
+	await frames(2)
+
+
+## 4: the 10 street lamps are OmniLight3D and must lose their shadows on Low.
+func defect_lamp_shadows() -> void:
+	await start(0)
+	var lamps: Array = app.town.find_children("*", "OmniLight3D", true, false)
+	check(lamps.size() == 10, "town has 10 lamp OmniLight3D", str(lamps.size()))
+	for q in [0, 1, 2]:
+		Game.set_setting("quality", q)
+		Game.apply_graphics(app.town)
+		var casting := 0
+		for l: Light3D in lamps:
+			if l.shadow_enabled:
+				casting += 1
+		var expect := 10 if q == 2 else 0
+		check(casting == expect, "quality %d leaves %d of 10 lamps casting shadows" % [q, expect],
+			"got %d" % casting)
+	Game.set_setting("quality", 1)
+
+
+## 5: leaving a settings screen persists; moving a slider alone does not write.
+func defect_settings_on_leave() -> void:
+	wipe()
+	await start(0)
+	app.open("settings")
+	await frames(2)
+	Game.set_setting("control_opacity", 0.55)
+	await frames(2)
+	app.close()
+	await frames(4)
+	var stored := -1.0
+	if FileAccess.file_exists(Game.save_path):
+		var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(Game.save_path))
+		if data is Dictionary and data.has("settings"):
+			stored = float(data.settings.get("control_opacity", -1.0))
+	check(is_equal_approx(stored, 0.55), "leaving Settings writes the change to disk", "stored=%s" % stored)
+	Game.set_setting("control_opacity", 0.8)
+
+
+## 6: "fully inside the bay" means every body of the rig, or the wording changes.
+func defect_parking_whole_rig() -> void:
+	await start(2, "park_south")
+	var body: VehicleBody3D = car()
+	var runner: Node3D = app.runner
+	var target: Vector2 = runner.target()
+	var rig := _rig(body)
+	check(rig.size() == 2, "TowTruck rig has a cab and a towed body", str(rig.size()))
+	if not runner.has_method("zone_radius"):
+		check(false, "job_runner exposes the bay radius for the whole rig")
+		return
+	var bay: float = runner.zone_radius()
+	check(bay > 3.88, "the bay is wide enough for the longest rig", "%.2f m" % bay)
+	var y := body.global_position.y
+	# Cab centred, rear body six metres outside any sane bay.
+	for i in 150:
+		_pin(body, Transform3D(Basis(), Vector3(target.x, y, target.y)))
+		if rig.size() > 1:
+			_pin(rig[1], Transform3D(Basis(), Vector3(target.x + 6.0, y, target.y)))
+		await get_tree().physics_frame
+	check(runner.step == 0 and not runner.done, "a rig hanging out of the bay does not count as parked",
+		"step=%d" % runner.step)
+	# Whole rig lined up inside the bay.
+	for i in 200:
+		_pin(body, Transform3D(Basis(), Vector3(target.x, y, target.y)))
+		if rig.size() > 1:
+			_pin(rig[1], Transform3D(Basis(), Vector3(target.x, y, target.y - 3.88)))
+		await get_tree().physics_frame
+	check(runner.done, "the whole rig inside the bay completes the job")
+
+
+## 7: a save from a newer build is kept, not silently overwritten.
+func defect_newer_save() -> void:
+	wipe()
+	for suffix in [".v100", ".newer", ".bak"]:
+		DirAccess.remove_absolute(Game.save_path + suffix)
+	var newer := '{"version": 100, "settings": {"quality": 0}, "best_times": {"loop:0": 12.5}}'
+	var file := FileAccess.open(Game.save_path, FileAccess.WRITE)
+	file.store_string(newer)
+	file.close()
+	Game.settings = Game.DEFAULTS.duplicate()
+	Game.load_game()
+	check(Game.settings.quality == 1, "a newer save is not applied")
+	Game.save_game()
+	var kept := ""
+	for suffix in [".v100", ".newer"]:
+		if FileAccess.file_exists(Game.save_path + suffix):
+			kept = FileAccess.get_file_as_string(Game.save_path + suffix)
+	check(kept.contains("12.5"), "the newer save is preserved on disk", kept.substr(0, 48))
+	wipe()
+
+
+## 9: the back() comment must not claim gamepad B.
+func defect_back_comment() -> void:
+	var src := FileAccess.get_file_as_string("res://car_select/car_select.gd")
+	var idx := src.find("func back()")
+	var doc := src.substr(maxi(idx - 200, 0), 200)
+	check(idx >= 0, "back() found in car_select.gd")
+	check(not doc.contains("gamepad B"), "back() comment no longer claims gamepad B")
+	var back_joy := 0
+	for e in InputMap.action_get_events(&"back"):
+		if e is InputEventJoypadButton:
+			back_joy += 1
+	check(back_joy == 0, "the back action has no joypad button", str(back_joy))

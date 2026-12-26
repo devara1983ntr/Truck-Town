@@ -19,7 +19,7 @@ const MOODS := ["Sunrise", "Day", "Sunset", "Night"]
 const HELP := """Touch: ◀ ▶ steer. GAS drives forward. BRAKE / R stops, then reverses. P is the handbrake.
 TURBO boosts while the bar lasts. HORN, LIGHT, CAM and RESET are at the top. II pauses.
 
-Keyboard: W/S or ↑/↓ drive and brake, A/D or ←/→ steer, B handbrake, Space turbo, H horn, L lights,
+Keyboard: W/S or ↑/↓ drive and brake, A/D or ←/→ steer, B handbrake, Shift turbo, H horn, L lights,
 C camera, M time of day, U speed unit, R reset vehicle, P or Esc pause.
 
 Jobs: follow the gold ring. Gates only need driving through. Pickups, drop-offs and parking bays need
@@ -69,7 +69,7 @@ func close() -> void:
 	_refresh()
 
 
-## The single handler for Android Back, Esc and gamepad B.
+## The single handler for Android Back and Esc. Gamepad B is a brake, not Back.
 func back() -> void:
 	if _loading:
 		return

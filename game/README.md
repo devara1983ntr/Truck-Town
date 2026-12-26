@@ -18,7 +18,7 @@ Free Drive, 4 times of day, 3 cameras, multi-touch controls, local save.
 
 ## Controls
 Touch: arrows steer, GAS, BRAKE/R (stops, then reverses), P handbrake, TURBO, HORN, LIGHT, CAM, RESET, II pause.
-Keyboard: W/S or arrows, A/D, B handbrake, Space turbo, H horn, L lights, C camera, M time of day,
+Keyboard: W/S or arrows, A/D, B handbrake, Shift turbo, H horn, L lights, C camera, M time of day,
 U speed unit, R reset, P or Esc pause. Gamepad: triggers drive, stick steers, Start pauses, Back resets.
 
 ## Layout
