@@ -169,6 +169,11 @@ func apply_graphics(town: Node3D) -> void:
 			and RenderingServer.get_current_rendering_method() == "forward_plus"
 	for light: Node in town.find_children("*", "SpotLight3D", true, false):
 		light.shadow_enabled = q == 2
+	# The 10 street lamps are OmniLight3D and carry their own shadows, which the
+	# directional/spot loops above never touched. No device has shown headroom for
+	# 10 omni shadow casters, so only High keeps them.
+	for light: Node in town.find_children("*", "OmniLight3D", true, false):
+		light.shadow_enabled = q == 2
 
 
 func vibrate(milliseconds: int) -> void:
