@@ -16,15 +16,21 @@ var elapsed := 0.0
 var hold := 0.0
 var done := false
 var _marker: MeshInstance3D
+## Every body of the rig: the cab plus any jointed trailer or towed body.
+var _rig: Array = []
+## Furthest body from the cab, in metres. Sizes the bay so "fully inside" is
+## reachable with the longest rig and not only with the van.
+var _rig_extent := 0.0
 
 
 func begin(p_job: Dictionary, p_car: VehicleBody3D, p_vehicle: int) -> void:
 	job = p_job
 	car = p_car
 	vehicle_index = p_vehicle
+	_collect_rig()
 	_marker = MeshInstance3D.new()
 	var mesh := CylinderMesh.new()
-	var radius := GATE_RADIUS if job.type == "checkpoint" else ZONE_RADIUS
+	var radius := zone_radius()
 	mesh.top_radius = radius
 	mesh.bottom_radius = radius
 	mesh.height = 1.2
@@ -52,6 +58,56 @@ func time_left() -> float:
 
 func distance_to_target() -> float:
 	return Vector2(car.global_position.x, car.global_position.z).distance_to(target())
+
+
+func _flat(v: Vector3) -> Vector2:
+	return Vector2(v.x, v.z)
+
+
+## Cab plus every jointed follower it has to drag along.
+func _collect_rig() -> void:
+	_rig = [car]
+	var parent := car.get_parent()
+	if parent:
+		for sibling in parent.get_children():
+			if sibling != car and sibling is VehicleBody3D:
+				_rig.append(sibling)
+	_rig_extent = 0.0
+	for body: Node3D in _rig:
+		_rig_extent = maxf(_rig_extent, _flat(body.global_position - car.global_position).length())
+
+
+## Radius the whole rig must fit inside. Only parking bays claim "fully inside",
+## so only they grow, by the rig's own length, to fit a trailer or a towed car.
+## Gates and pickups keep their existing radius and therefore their difficulty.
+func zone_radius() -> float:
+	if job.type == "parking":
+		return ZONE_RADIUS + _rig_extent
+	return GATE_RADIUS if job.type == "checkpoint" else ZONE_RADIUS
+
+
+## True when the whole rig is inside the bay and stopped.
+func rig_is_parked() -> bool:
+	return rig_distance_to_target() < zone_radius() and rig_speed() < STOP_SPEED
+
+
+## Distance from the target to the furthest body of the rig, not just the cab.
+func rig_distance_to_target() -> float:
+	var point := target()
+	var worst := 0.0
+	for body: Node3D in _rig:
+		if is_instance_valid(body):
+			worst = maxf(worst, _flat(body.global_position).distance_to(point))
+	return worst
+
+
+## The whole rig has to be stopped, not only the cab.
+func rig_speed() -> float:
+	var fastest := 0.0
+	for body: RigidBody3D in _rig:
+		if is_instance_valid(body):
+			fastest = maxf(fastest, body.linear_velocity.length())
+	return fastest
 
 
 func objective() -> String:
@@ -83,13 +139,21 @@ func _physics_process(delta: float) -> void:
 	if done or car == null:
 		return
 	if not _placed:
-		# The physics space is only queryable after the first step.
+		# The physics space is only queryable after the first step, and the rig is
+		# only fully parented then.
 		_placed = true
+		_collect_rig()
 		_place_marker()
 	elapsed += delta
 	var reached := false
 	if job.type == "checkpoint":
 		reached = distance_to_target() < GATE_RADIUS
+	elif job.type == "parking":
+		if rig_is_parked():
+			hold += delta
+			reached = hold >= HOLD_SECONDS
+		else:
+			hold = 0.0
 	elif distance_to_target() < ZONE_RADIUS and car.linear_velocity.length() < STOP_SPEED:
 		hold += delta
 		reached = hold >= HOLD_SECONDS

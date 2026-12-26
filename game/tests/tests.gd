@@ -631,7 +631,7 @@ func defect_parking_whole_rig() -> void:
 	for i in 150:
 		_pin(body, Transform3D(Basis(), Vector3(target.x, y, target.y)))
 		if rig.size() > 1:
-			_pin(rig[1], Transform3D(Basis(), Vector3(target.x + 6.0, y, target.y)))
+			_pin(rig[1], Transform3D(Basis(), Vector3(target.x + bay + 5.0, y, target.y)))
 		await get_tree().physics_frame
 	check(runner.step == 0 and not runner.done, "a rig hanging out of the bay does not count as parked",
 		"step=%d" % runner.step)

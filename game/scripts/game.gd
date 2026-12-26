@@ -29,6 +29,8 @@ const LIMITS := {
 }
 
 var save_path := "user://save.json"
+## Set by _quarantine_newer() when a save from a newer build had to be set aside.
+var newer_save_kept := ""
 var settings: Dictionary = DEFAULTS.duplicate()
 ## "<job id>:<vehicle index>" -> best time in seconds.
 var best_times: Dictionary = {}
@@ -109,6 +111,8 @@ func save_game() -> bool:
 
 
 func load_game() -> void:
+	_quarantine_newer(save_path)
+	_quarantine_newer(save_path + ".bak")
 	var data := _read(save_path)
 	if data.is_empty():
 		data = _read(save_path + ".bak")
@@ -126,6 +130,26 @@ func load_game() -> void:
 			var t: Variant = times[key]
 			if key is String and (t is float or t is int) and float(t) > 0.0:
 				best_times[key] = float(t)
+
+
+## A save written by a newer build is never applied and must never be destroyed.
+## Park a copy beside it with the version in the name before anything can rename
+## over the original, and remember where it went.
+func _quarantine_newer(path: String) -> void:
+	if not FileAccess.file_exists(path):
+		return
+	var json := JSON.new()
+	if json.parse(FileAccess.get_file_as_string(path)) != OK or not json.data is Dictionary:
+		return
+	var version: Variant = json.data.get("version", 0)
+	if not (version is float or version is int):
+		return
+	if int(version) <= SAVE_VERSION:
+		return
+	var kept := "%s.v%d" % [save_path, int(version)]
+	if not FileAccess.file_exists(kept):
+		DirAccess.copy_absolute(path, kept)
+	newer_save_kept = kept
 
 
 ## Empty result means missing, corrupt, or written by a newer version.
