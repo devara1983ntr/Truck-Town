@@ -30,6 +30,11 @@ var _impact_cooldown := 0.0
 ## still tracking straight, so RESET never restores a jackknife or a roll-over.
 var _followers: Dictionary = {}
 const POSE_TOLERANCE_DEG := 20.0
+## Falling this far below the last safe altitude for this long means the vehicle
+## has dropped off the world instead of driving downhill, and RESET is forced.
+const FALL_DEPTH := 4.0
+const FALL_SECONDS := 1.5
+var _fall_timer := 0.0
 
 @onready var desired_engine_pitch: float = $EngineSound.pitch_scale
 
@@ -134,6 +139,17 @@ func _update_recovery(delta: float, speed: float) -> void:
 	if global_position.y < -15.0:
 		recover()
 		return
+	# The bridges have no rails and the ground under them is at about y = +1.7, so an
+	# absolute floor of y < -15 can never catch a vehicle that has dropped off one.
+	# Compare against the last safe altitude instead.
+	if global_position.y < _safe_transform.origin.y - FALL_DEPTH:
+		_fall_timer += delta
+		if _fall_timer > FALL_SECONDS:
+			_fall_timer = 0.0
+			recover()
+			return
+	else:
+		_fall_timer = 0.0
 	_safe_timer += delta
 	if _safe_timer < 1.0:
 		return

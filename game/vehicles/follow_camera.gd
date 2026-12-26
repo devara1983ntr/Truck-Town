@@ -9,6 +9,11 @@ const FOV_SMOOTH_FACTOR = 0.2
 # Don't change FOV below this speed (m/s). This prevents shadows from flickering when driving slowly.
 const FOV_CHANGE_MIN_SPEED = 6.0
 
+# Lowest the camera may sit above static geometry directly beneath it. On rising
+# ground the camera could otherwise graze a slope and fill the lower frame with
+# near-field terrain, which is what .shots/06_trailer_night.png shows.
+const MIN_CLEARANCE := 1.2
+
 @export var min_distance := 2.0
 @export var max_distance := 4.0
 @export var angle_v_adjust := 0.0
@@ -56,6 +61,10 @@ func _physics_process(_delta: float) -> void:
 		from_target.y = height
 
 		pos = _avoid_walls(target, target + from_target)
+		# Keep the eye above the terrain instead of skimming it.
+		var air := clearance(pos)
+		if air < MIN_CLEARANCE:
+			pos.y += MIN_CLEARANCE - air
 
 		look_at_from_position(pos, target, Vector3.UP)
 	elif camera_type == CameraType.TOP_DOWN:
@@ -95,6 +104,20 @@ func _avoid_walls(target: Vector3, wanted: Vector3) -> Vector3:
 		# Gain height for the distance lost, so the truck stays in view.
 		return near + Vector3.UP * minf((wanted - near).length(), 3.0)
 	return wanted
+
+
+## Metres of air between a point and the static geometry directly below it.
+func clearance(point: Vector3) -> float:
+	var query := PhysicsRayQueryParameters3D.create(point, point + Vector3.DOWN * 25.0)
+	var excluded: Array[RID] = []
+	for body in _body().get_parent().get_children():
+		if body is CollisionObject3D:
+			excluded.append(body.get_rid())
+	query.exclude = excluded
+	var hit := get_world_3d().direct_space_state.intersect_ray(query)
+	if hit == null:
+		return 999.0
+	return point.y - (hit.position as Vector3).y
 
 
 func update_camera() -> void:

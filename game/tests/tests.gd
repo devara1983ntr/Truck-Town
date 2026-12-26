@@ -485,6 +485,7 @@ func test_defects() -> void:
 	await defect_newer_save()
 	await defect_back_comment()
 	await defect_camera_clearance()
+	await fix_bridge_fall()
 
 
 ## 2 and 9: the help text and the README must name the key that is really bound.
@@ -716,4 +717,28 @@ func defect_camera_clearance() -> void:
 		await get_tree().physics_frame
 	release()
 	check(inside == 0, "chase camera never enters terrain", "%d of 900 frames" % inside)
-	check(lowest > 0.3, "chase camera keeps clearance over rising ground", "min %.2f m" % lowest)
+	check(lowest >= 1.15, "chase camera keeps at least 1.2 m over rising ground", "min %.2f m" % lowest)
+
+
+## K-1: driving off an unrailed bridge must put the vehicle back on the road.
+func fix_bridge_fall() -> void:
+	await start(0)
+	var body: VehicleBody3D = car()
+	body.global_transform = Transform3D(Basis(Vector3.UP, deg_to_rad(90.0)), Vector3(15.0, 11.5, 6.0))
+	body.linear_velocity = Vector3.ZERO
+	body.angular_velocity = Vector3.ZERO
+	for i in 60: await get_tree().physics_frame
+	var start_y := body.global_position.y
+	Input.action_press(&"accelerate", 1.0)
+	var min_y := 999.0
+	var recovered := false
+	for f in 900:
+		var y := body.global_position.y
+		min_y = minf(min_y, y)
+		if min_y < start_y - 4.0 and y > start_y - 1.5:
+			recovered = true
+			break
+		await get_tree().physics_frame
+	release()
+	check(min_y < start_y - 4.0, "the van really fell off the bridge", "fell %.1f m" % (start_y - min_y))
+	check(recovered, "a fall off the bridge auto-recovers", "min y=%.1f final y=%.1f" % [min_y, body.global_position.y])
