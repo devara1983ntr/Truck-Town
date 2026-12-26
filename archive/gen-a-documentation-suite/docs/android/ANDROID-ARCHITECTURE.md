@@ -1,2 +1,0 @@
-# Android Architecture
-Uses [ARCHITECTURE](../tech/ARCHITECTURE.md). Android specifics: AppFlow handles notifications; `TouchDriveSource` owns finger indices; safe area from `DisplayServer.get_display_safe_area()`, converted to viewport units and applied to one root margin container, updated on size change; stretch `canvas_items` / `expand` (existing) with base 1280×720; arm64-v8a required, armeabi-v7a if target test devices need it.

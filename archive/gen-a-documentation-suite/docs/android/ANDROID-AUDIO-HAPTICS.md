@@ -1,2 +1,0 @@
-# Android Audio and Haptics
-Mute on app pause; restore on Resume. Godot does not manage Android audio focus in detail: test with music apps and calls, and add a plugin only if testing shows a real problem. Headphone removal and speaker playback are device tests. Haptics: `Input.vibrate_handheld` needs the VIBRATE permission; optional, ≥300 ms between pulses, 30–100 ms long. Buses: [AUDIO-DESIGN](../design/AUDIO-DESIGN.md).

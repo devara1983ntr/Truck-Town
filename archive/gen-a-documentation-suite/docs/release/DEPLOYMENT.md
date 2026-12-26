@@ -1,2 +1,0 @@
-# Deployment
-Channel 1: signed APK shared directly (free). Channel 2: Google Play with AAB. Play requires a developer account with a one-time registration fee, which conflicts with a no-paid-services rule: the owner decides. Check current Play testing requirements for new personal accounts and Android developer verification rules for sideloaded apps before either channel. Rollback: publish the previous code with a higher version code.
