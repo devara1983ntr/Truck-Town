@@ -19,3 +19,11 @@ desktop.ini
 #
 # Explicitly NOT ignored on purpose:
 #   *.res  *.tscn  *.tres  *.import  *.glb  *.gltf  *.uid
+
+# --- signing material: never commit these -------------------------------------
+*.keystore
+*.jks
+*.p12
+debug.keystore
+release.keystore
+# The release key is created and kept by the project owner, not by the repository.
